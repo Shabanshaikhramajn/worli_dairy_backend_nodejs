@@ -1,0 +1,19 @@
+{
+  "name": "dairy-delivery-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend for the daily milk subscription app: one source of truth for consumer, rider and admin clients.",
+  "type": "module",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/seed.js --reset",
+    "test": "node --no-warnings --test --test-concurrency=1 tests/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
