@@ -1,0 +1,21 @@
+# Render.com blueprint for the backend on its own. The free plan sleeps when idle and its disk is not persistent,
+# so the demo data is re-seeded on every cold start (fine for a take-home).
+services:
+  - type: web
+    name: dairy-delivery-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MOCK_OTP
+        value: "123456"
+      - key: DEV_TOOLS
+        value: "1"
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
